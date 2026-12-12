@@ -31,9 +31,9 @@
         ],
         "locator": "Coons, Section One, printed page one, second question in the Calkin and Wilf list. Section Three, printed page seven, final paragraph, gives the strictly sublinear criterion. Section Two opens with the counting generating function.",
         "path": "README.md",
-        "prior_credit": "Neil J. Calkin and Herbert S. Wilf posed the threshold question. Michael Coons reproduced the question and identified the test at the multiplicity bound immediately below the first candidate linear bound.",
-        "revision": "0940f2be45dbcb2a4312b23b2875fdff9a69b67d",
-        "sha256": "277efec87863825ac465c68fd45a9cf06d96a51157be15a90118c5a204d1994d"
+        "prior_credit": "Neil J. Calkin and Herbert S. Wilf posed the threshold question. Michael Coons reproduced the question and identified the test at the multiplicity bound immediately below the first candidate linear bound. Trureturing contributors subsequently formalized a general least-cap theorem. Its specialization at growth-degree parameter two proves the entire strictly sublinear criterion for every permitted radix.",
+        "revision": "53d91264a39ebe4e160e5f931f5bd310322ea248",
+        "sha256": "e789509037705de4369fa9bab686a71740255f3214759fbc640de946ecc36d8c"
       },
       "state": "preparing",
       "target_digest": "ddf45ff620f043db80793643dd089be7a25adb529ccce29de69379c58100360f"
