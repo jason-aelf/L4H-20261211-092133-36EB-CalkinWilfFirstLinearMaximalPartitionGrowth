@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero index represents units and a zero digit is allowed. The zero input has the all-zero multiplicity function as its unique representation.",
+      "clause": "partition-count",
+      "conclusion": "Nat.card of the subtype is precisely the number of admissible representations of the input, with the bound and radix in the same order as the published notation.",
+      "definitions": "The subtype of finitely supported natural-valued functions counts each multiplicity function exactly once and the weighted Finsupp sum uses the radix raised to its index.",
+      "dependencies": "The count uses Mathlib finite support, subtype, natural powers and natural cardinality. These supply the common count for the source generating product and the fixed upstream definition.",
+      "hypotheses": "The source definition in Section One uses a power at most the finite cap many times. The generating product at the beginning of Section Two confirms the index exponent despite the introductory typographical error.",
+      "nonvacuity": "At radix at least two, any nonzero digit has a weight no larger than the input. Consequently only finitely many indices can be nonzero and the bounded digits give a finite carrier.",
+      "quantifiers": "For each natural input, radix and finite multiplicity cap, every index in the natural-number domain is subject to the same digit bound.",
+      "scope_and_credit": "This is the partition function defined by Calkin and Wilf and reproduced by Michael Coons on printed pages one and two. The Lean count encodes that same object.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Radix two has cap two and is included. Natural subtraction is exact because the square of a permitted radix is at least four. The tail starts at two.",
+      "clause": "universal-strict-upper-exponent",
+      "conclusion": "The extended-real upper exponent is strictly below the embedded real number one, exactly the strict sublinear power-growth criterion discussed on printed page seven.",
+      "definitions": "The inner supremum is over the real logarithmic ratios embedded in extended reals for all inputs at least the specified cutoff. The outer infimum is over all cutoffs at least two.",
+      "dependencies": "The tail operators and real logarithms are interpreted using Mathlib EReal. The pinned upstream exponent expands to the identical infimum of suprema with the identical count.",
+      "hypotheses": "The only independent radix restriction in the proposition is the lower bound two. The multiplicity cap is the square minus two and exceeds or equals the ordinary digit cap.",
+      "nonvacuity": "There is a positive finite count at every input in the tails. Every cutoff has a nonempty tail containing the cutoff itself, so the infimum and supremum express the actual limsup.",
+      "quantifiers": "The outer universal quantifier ranges over all natural radices at least two. At each such radix the cap is determined by its square minus two, while the limit ranges over all natural inputs.",
+      "scope_and_credit": "Coons explicitly states this criterion for the Calkin and Wilf second question. The later universal adjacent comparison is a separate proposed generalization with a different quantifier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Natural inputs zero and one precede the sampled tails. The first permitted cutoff is two, and all sampled inputs have a strictly positive logarithm.",
+      "clause": "natural-tails-and-positivity",
+      "conclusion": "The logarithmic ratio has its ordinary mathematical meaning since the numerator count is at least one and the input in every tail is at least two.",
+      "definitions": "The numerator is the real logarithm of the natural cardinality of the partition subtype. The denominator is the real logarithm of the natural input embedded in the reals.",
+      "dependencies": "Finiteness follows from the nonnegative weights and growth of powers. Positivity follows from ordinary radix expansions. The real logarithm is taken at positive arguments throughout the tails.",
+      "hypotheses": "Ordinary radix digits lie between zero and the radix minus one, which is at most the tested square-minus-two cap for each permitted radix. This yields the positivity asserted in the frozen assumptions.",
+      "nonvacuity": "For every natural input there is an ordinary finite radix expansion and the carrier is finite by the weight bound. Thus Nat.card is positive and agrees with the actual count.",
+      "quantifiers": "Every admissible natural radix is fixed before the cutoff and the input vary. The tail membership condition includes every natural input greater than or equal to that cutoff.",
+      "scope_and_credit": "The input convention makes explicit the domain implicit in the asymptotic question and in Coons’s natural-index coefficient sequence. It adds no restrictive asymptotic hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For radix two the lower tested cap is two and the linear cap is three. Every permitted radix has a genuine smaller natural cap, and caps below the ordinary digit bound have at most one representation.",
+      "clause": "first-linear-threshold",
+      "conclusion": "The Lean proposition states the strict test at the predecessor cap. Monotonicity rules out all smaller caps once that test holds. The source’s exact count supplies attainment at the proposed cap.",
+      "definitions": "The cap in the Lean ratio is one less than the proposed threshold. Pointwise inclusion of digit carriers gives monotonicity in the cap, and the source states the exact boundary count.",
+      "dependencies": "The boundary identity and cap monotonicity supply the mathematical bridge in the source and README. The anchored Lean fragment encodes the predecessor test. The fixed upstream least cap theorem has the direction needed to prove the test.",
+      "hypotheses": "For the proposed cap the identity on printed page one gives the floor of the input divided by the radix, plus one. Its logarithmic upper exponent is exactly one.",
+      "nonvacuity": "The boundary count is positive and grows linearly for every fixed permitted radix. The immediate predecessor is an actual natural cap, so excluding it is a substantive upper-growth condition.",
+      "quantifiers": "The threshold question asks separately at each radix at least two whether that radix squared minus one is the first linear maximum-growth cap.",
+      "scope_and_credit": "The source question is CW2, originally attributed to Neil J. Calkin and Herbert S. Wilf. Coons identifies the sufficient criterion. Trureturing contributors later formalize the general least upper-exponent cap theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "487737131bf734fa2e61531a63f2fc97fedf7ff9166fda73353c4015d4eb92c2",
+  "repository": "lean4human/L4H-20261211-092133-36EB-CalkinWilfFirstLinearMaximalPartitionGrowth",
+  "reviewer_operation": "site-review-qrkGxlGxwepJE9D6TQHqIwWkyUylleLvb7n5xaiIEhg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original threshold question is explicitly attributed to Calkin and Wilf in item CW2 on printed page one of Coons’s preprint. Section Two defines the coefficient count through its generating product and Section Three identifies the predecessor test. Both frozen statements retain the finite support count and the strict upper exponent test for every natural radix at least two. The Lean target counts the same carrier and uses the infimum of extended real tail suprema over all natural inputs from two onward. Positivity follows from ordinary radix expansions. The source’s exact boundary count and monotonicity in the cap supply attainment and rule out any earlier threshold when the test holds. The separate adjacent cap questions compare arbitrary consecutive caps and the minimum growth question has its own source locator.",
+  "source_digest": "e789509037705de4369fa9bab686a71740255f3214759fbc640de946ecc36d8c",
+  "target_id": "proposition"
+}

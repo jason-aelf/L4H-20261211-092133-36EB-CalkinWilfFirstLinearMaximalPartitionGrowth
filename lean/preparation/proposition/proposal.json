@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a natural radix $\\ell\\ge 2$ and a finite multiplicity bound $k$, let $b_{k,\\ell}(n)$ be the number of partitions of the natural number $n$ into powers of $\\ell$, with each power used at most $k$ times. Equivalently, count the finitely supported sequences $(a_i)_{i\\ge 0}$ with $0\\le a_i\\le k$ and $\\sum_{i\\ge 0} a_i\\ell^i=n$.",
+      "id": "partition-count",
+      "lean_fragment": "  let partitionCount : ℕ → ℕ → ℕ → ℕ := fun k radix n =>\n    Nat.card { digits : ℕ →₀ ℕ //\n      (∀ i : ℕ, digits i ≤ k) ∧ digits.sum (fun i digit => digit * radix ^ i) = n }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must the maximal growth be strictly sublinear immediately below the bound $\\ell^2-1$? In the logarithmic growth formulation, is it true that\n$$\\forall\\,\\ell\\in\\mathbb{N},\\quad \\ell\\ge 2\\ \\Longrightarrow\\ \\limsup_{\\substack{n\\to\\infty\\\\ n\\in\\mathbb{N}}}\\frac{\\log b_{\\ell^2-2,\\ell}(n)}{\\log n}<1\\,?$$",
+      "id": "universal-strict-upper-exponent",
+      "lean_fragment": "  ∀ radix : ℕ, 2 ≤ radix →\n    (⨅ (N : ℕ) (_ : 2 ≤ N), ⨆ (n : ℕ) (_ : N ≤ n),\n      ((Real.log (partitionCount (radix ^ 2 - 2) radix n : ℝ) /\n        Real.log (n : ℝ) : ℝ) : EReal)) < ((1 : ℝ) : EReal)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The radix $\\ell$, multiplicity bound $k$, and input $n$ are natural numbers. The displayed limit superior uses all natural inputs from $n=2$ onward. Ordinary radix expansions give $b_{\\ell^2-2,\\ell}(n)\\ge 1$ for every $\\ell\\ge 2$, so the numerator is defined.",
+      "id": "natural-tails-and-positivity",
+      "lean_fragment": "    (⨅ (N : ℕ) (_ : 2 ≤ N), ⨆ (n : ℕ) (_ : N ≤ n),\n      ((Real.log (partitionCount (radix ^ 2 - 2) radix n : ℝ) /\n        Real.log (n : ℝ) : ℝ) : EReal)) < ((1 : ℝ) : EReal)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The threshold formulation follows from monotonicity in $k$ and the identity $b_{\\ell^2-1,\\ell}(n)=\\lfloor n/\\ell\\rfloor+1$ at the proposed first linear bound.",
+      "id": "first-linear-threshold",
+      "lean_fragment": "  ∀ radix : ℕ, 2 ≤ radix →\n    (⨅ (N : ℕ) (_ : 2 ≤ N), ⨆ (n : ℕ) (_ : N ≤ n),\n      ((Real.log (partitionCount (radix ^ 2 - 2) radix n : ℝ) /\n        Real.log (n : ℝ) : ℝ) : EReal)) < ((1 : ℝ) : EReal)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-53d91264a39ebe4e160e5f931f5bd310322ea248",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition tests whether the upper logarithmic growth exponent is strictly below one at the preceding cap for every natural radix at least two. It counts finite support multiplicity functions and takes the limit along all natural inputs.",
+      "credit": "Neil J. Calkin and Herbert S. Wilf posed the threshold question. Michael Coons quotes it in his 2026 preprint and identifies the strict sublinear test. Trureturing contributors formalized a general least cap theorem whose degree two case gives the full answer.",
+      "motivation": "Calkin and Wilf ask for the first multiplicity cap at which the largest radix partition counts have linear power growth. The proposed threshold is the square of the radix minus one.",
+      "statement": "For a natural radix $\\ell\\ge 2$ and a finite multiplicity bound $k$, let $b_{k,\\ell}(n)$ be the number of partitions of the natural number $n$ into powers of $\\ell$, with each power used at most $k$ times. Equivalently, count the finitely supported sequences $(a_i)_{i\\ge 0}$ with $0\\le a_i\\le k$ and $\\sum_{i\\ge 0} a_i\\ell^i=n$.\n\nMust the maximal growth be strictly sublinear immediately below the bound $\\ell^2-1$? In the logarithmic growth formulation, is it true that\n$$\\forall\\,\\ell\\in\\mathbb{N},\\quad \\ell\\ge 2\\ \\Longrightarrow\\ \\limsup_{\\substack{n\\to\\infty\\\\ n\\in\\mathbb{N}}}\\frac{\\log b_{\\ell^2-2,\\ell}(n)}{\\log n}<1\\,?$$\n\nThe threshold formulation follows from monotonicity in $k$ and the identity $b_{\\ell^2-1,\\ell}(n)=\\lfloor n/\\ell\\rfloor+1$ at the proposed first linear bound.",
+      "title": "Is the radix squared minus one the first multiplicity bound for linear maximal growth?"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个至少为二的自然数基数，以有限支撑的重数函数计数分拆，并沿全部自然数输入取对数增长指数的上极限，检验候选阈值的紧邻较小上界处该指数是否严格小于一。",
+      "credit": "尼尔·卡尔金与赫伯特·威尔夫提出阈值问题。迈克尔·科恩斯在二〇二六年预印本中逐字转述原问题并给出严格次线性判据。Trureturing 贡献者形式化的最小重数上界定理在次数参数取二时完整回答原问题。",
+      "motivation": "卡尔金与威尔夫问，基数分拆数的最大增长首次达到线性阶时，重数上界是否为基数的平方减一。",
+      "statement": "对自然数基数 $\\ell\\ge 2$ 和有限重数上界 $k$，记 $b_{k,\\ell}(n)$ 为自然数 $n$ 写成 $\\ell$ 的幂之和的分拆数，其中每种幂至多使用 $k$ 次。等价地，计数满足 $0\\le a_i\\le k$ 且 $\\sum_{i\\ge 0} a_i\\ell^i=n$ 的有限支撑序列 $(a_i)_{i\\ge 0}$。\n\n在紧邻 $\\ell^2-1$ 的较小重数上界处，最大增长是否必为严格次线性？用对数增长指数表示，是否成立\n$$\\forall\\,\\ell\\in\\mathbb{N},\\quad \\ell\\ge 2\\ \\Longrightarrow\\ \\limsup_{\\substack{n\\to\\infty\\\\ n\\in\\mathbb{N}}}\\frac{\\log b_{\\ell^2-2,\\ell}(n)}{\\log n}<1\\,?$$\n\n由分拆数关于 $k$ 的单调性，以及候选线性阈值处的恒等式 $b_{\\ell^2-1,\\ell}(n)=\\lfloor n/\\ell\\rfloor+1$，可得原问题的首次线性增长表述。",
+      "title": "基数的平方减一是最大增长首次达到线性阶的重数上界吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-092133-36EB-CalkinWilfFirstLinearMaximalPartitionGrowth",
+  "review_scope": {
+    "boundary_cases": "Radix two is included. The cap subtraction is nontruncating for every admissible radix. The zero partition is unique, and inputs zero and one never enter the asymptotic ratio. Every cutoff at least two has a nonempty tail.",
+    "correspondence": {
+      "conclusion": "The strict bound is that the upper logarithmic exponent at the cap immediately below the proposed threshold is less than one. It is the predecessor criterion on printed page seven, under the power growth convention in Section Two.",
+      "correspondence": "The count, weights, cap, radix quantifier, natural tails, numerator, denominator and strict bound each match the frozen manuscript. The extended-real infimum of tail suprema expresses the upper exponent. The sourced boundary count and cap monotonicity give the threshold interpretation.",
+      "definitions": "The paper counts each finite-support assignment of bounded natural multiplicities to nonnegative powers of the radix. The opening generating product of Section Two fixes the exponent index. The target uses precisely that finite-support subtype and cardinality.",
+      "hypotheses": "Every natural radix at least two is in scope. The tested cap is the square of that radix minus two. The denominator is positive on all sampled natural inputs, and ordinary radix expansions make the numerator count positive.",
+      "reviewer": "site-review-qrkGxlGxwepJE9D6TQHqIwWkyUylleLvb7n5xaiIEhg",
+      "scope": "The complete CW2 criterion is the target. CW3 concerns minimum growth and is answered in Theorem One of Coons’s paper. The adjacent-cap upper-exponent question in Section Three and its subsequent lower-exponent question are separately posed. The fixed later least-cap theorem directly covers CW2.",
+      "source_statement": "Coons’s Section One, printed page one, explicitly labels Calkin and Wilf’s first linear maximum-growth question as CW2. Section Three, printed page seven, identifies the strictly sublinear criterion immediately below the proposed cap. The bibliography records the original unpublished preprint."
+    },
+    "dependencies": "The frozen Lean definition uses Mathlib finite support, cardinality, natural arithmetic, real logarithms and extended real order. The threshold interpretation uses the identity stated on printed page one and pointwise monotonicity in the cap from the proof of Theorem One.",
+    "domains": "The radix, cap, input, index and multiplicity values are natural numbers. The ratio is real and the supremum over inputs and infimum over tail cutoffs are taken in extended reals. This includes infinite upper exponents without assuming finiteness.",
+    "nonvacuity": "A standard finite radix expansion gives a member of the partition carrier at the tested cap. The weighted sum bounds all nonzero indices and the cap bounds every digit, so the carrier is finite and nonempty for each input. Each tail contains arbitrarily large naturals.",
+    "preparer": "site-publication-53d91264a39ebe4e160e5f931f5bd310322ea248",
+    "reviewer": "site-review-qrkGxlGxwepJE9D6TQHqIwWkyUylleLvb7n5xaiIEhg",
+    "source_sha256": "e789509037705de4369fa9bab686a71740255f3214759fbc640de946ecc36d8c",
+    "target_digest": "ddf45ff620f043db80793643dd089be7a25adb529ccce29de69379c58100360f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Neil J. Calkin",
+      "Herbert S. Wilf"
+    ],
+    "locator": "Coons, Section One, printed page one, second question in the Calkin and Wilf list. Section Three, printed page seven, final paragraph, gives the strictly sublinear criterion. Section Two opens with the counting generating function.",
+    "path": "README.md",
+    "prior_credit": "Neil J. Calkin and Herbert S. Wilf posed the threshold question. Michael Coons reproduced the question and identified the test at the multiplicity bound immediately below the first candidate linear bound. Trureturing contributors subsequently formalized a general least-cap theorem. Its specialization at growth-degree parameter two proves the entire strictly sublinear criterion for every permitted radix.",
+    "revision": "53d91264a39ebe4e160e5f931f5bd310322ea248",
+    "sha256": "e789509037705de4369fa9bab686a71740255f3214759fbc640de946ecc36d8c"
+  },
+  "source_digest": "e789509037705de4369fa9bab686a71740255f3214759fbc640de946ecc36d8c",
+  "sources": {
+    "README.md": {
+      "sha256": "e789509037705de4369fa9bab686a71740255f3214759fbc640de946ecc36d8c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let partitionCount : ℕ → ℕ → ℕ → ℕ := fun k radix n =>\n    Nat.card { digits : ℕ →₀ ℕ //\n      (∀ i : ℕ, digits i ≤ k) ∧ digits.sum (fun i digit => digit * radix ^ i) = n }\n  ∀ radix : ℕ, 2 ≤ radix →\n    (⨅ (N : ℕ) (_ : 2 ≤ N), ⨆ (n : ℕ) (_ : N ≤ n),\n      ((Real.log (partitionCount (radix ^ 2 - 2) radix n : ℝ) /\n        Real.log (n : ℝ) : ℝ) : EReal)) < ((1 : ℝ) : EReal)\n",
+    "state": "preparing",
+    "target_digest": "ddf45ff620f043db80793643dd089be7a25adb529ccce29de69379c58100360f"
+  },
+  "target_id": "proposition"
+}

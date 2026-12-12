@@ -24,6 +24,30 @@
           "value": "判定对每一个基数，在候选线性阈值紧邻的较小重数上界处，最大分拆数的幂增长指数是否严格小于一。"
         }
       },
+      "review": {
+        "boundary_cases": "Radix two is included. The cap subtraction is nontruncating for every admissible radix. The zero partition is unique, and inputs zero and one never enter the asymptotic ratio. Every cutoff at least two has a nonempty tail.",
+        "correspondence": {
+          "conclusion": "The strict bound is that the upper logarithmic exponent at the cap immediately below the proposed threshold is less than one. It is the predecessor criterion on printed page seven, under the power growth convention in Section Two.",
+          "correspondence": "The count, weights, cap, radix quantifier, natural tails, numerator, denominator and strict bound each match the frozen manuscript. The extended-real infimum of tail suprema expresses the upper exponent. The sourced boundary count and cap monotonicity give the threshold interpretation.",
+          "definitions": "The paper counts each finite-support assignment of bounded natural multiplicities to nonnegative powers of the radix. The opening generating product of Section Two fixes the exponent index. The target uses precisely that finite-support subtype and cardinality.",
+          "hypotheses": "Every natural radix at least two is in scope. The tested cap is the square of that radix minus two. The denominator is positive on all sampled natural inputs, and ordinary radix expansions make the numerator count positive.",
+          "reviewer": "site-review-qrkGxlGxwepJE9D6TQHqIwWkyUylleLvb7n5xaiIEhg",
+          "scope": "The complete CW2 criterion is the target. CW3 concerns minimum growth and is answered in Theorem One of Coons’s paper. The adjacent-cap upper-exponent question in Section Three and its subsequent lower-exponent question are separately posed. The fixed later least-cap theorem directly covers CW2.",
+          "source_statement": "Coons’s Section One, printed page one, explicitly labels Calkin and Wilf’s first linear maximum-growth question as CW2. Section Three, printed page seven, identifies the strictly sublinear criterion immediately below the proposed cap. The bibliography records the original unpublished preprint."
+        },
+        "dependencies": "The frozen Lean definition uses Mathlib finite support, cardinality, natural arithmetic, real logarithms and extended real order. The threshold interpretation uses the identity stated on printed page one and pointwise monotonicity in the cap from the proof of Theorem One.",
+        "domains": "The radix, cap, input, index and multiplicity values are natural numbers. The ratio is real and the supremum over inputs and infimum over tail cutoffs are taken in extended reals. This includes infinite upper exponents without assuming finiteness.",
+        "evidence": {
+          "audit_sha256": "e0fe0d73f8b97534be13e334de0eaed9e45d871fcefcd91c24e5d796b6156435",
+          "owner_pull_request": 1,
+          "proposal_sha256": "487737131bf734fa2e61531a63f2fc97fedf7ff9166fda73353c4015d4eb92c2"
+        },
+        "nonvacuity": "A standard finite radix expansion gives a member of the partition carrier at the tested cap. The weighted sum bounds all nonzero indices and the cap bounds every digit, so the carrier is finite and nonempty for each input. Each tail contains arbitrarily large naturals.",
+        "preparer": "site-publication-53d91264a39ebe4e160e5f931f5bd310322ea248",
+        "reviewer": "site-review-qrkGxlGxwepJE9D6TQHqIwWkyUylleLvb7n5xaiIEhg",
+        "source_sha256": "e789509037705de4369fa9bab686a71740255f3214759fbc640de946ecc36d8c",
+        "target_digest": "ddf45ff620f043db80793643dd089be7a25adb529ccce29de69379c58100360f"
+      },
       "source": {
         "authors": [
           "Neil J. Calkin",
@@ -35,7 +59,7 @@
         "revision": "53d91264a39ebe4e160e5f931f5bd310322ea248",
         "sha256": "e789509037705de4369fa9bab686a71740255f3214759fbc640de946ecc36d8c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ddf45ff620f043db80793643dd089be7a25adb529ccce29de69379c58100360f"
     }
   }
